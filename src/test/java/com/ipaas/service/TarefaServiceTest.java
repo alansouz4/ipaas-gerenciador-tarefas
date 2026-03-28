@@ -57,13 +57,13 @@ class TarefaServiceTest {
 
         when(tarefaRepository.findById(tarefaId)).thenReturn(Optional.of(tarefaPendente));
         when(subtarefaRepository.existsByTarefaIdAndStatusNot(tarefaId, Status.CONCLUIDA)).thenReturn(false);
-        when(tarefaRepository.saveAndFlush(any(Tarefa.class))).thenReturn(tarefaPendente);
+        when(tarefaRepository.save(any(Tarefa.class))).thenReturn(tarefaPendente);
 
         TarefaResponseDTO result = tarefaService.atualizarStatus(tarefaId, updateDTO);
 
         assertEquals(Status.CONCLUIDA, result.getStatus());
         assertNotNull(tarefaPendente.getDataConclusao());
-        verify(tarefaRepository).saveAndFlush(tarefaPendente);
+        verify(tarefaRepository).save(tarefaPendente);
     }
 
     @Test

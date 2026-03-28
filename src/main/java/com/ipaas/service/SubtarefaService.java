@@ -62,9 +62,13 @@ public class SubtarefaService {
 
         if (novoStatus == Status.CONCLUIDA) {
             subtarefa.setDataConclusao(LocalDateTime.now());
-            subtarefa.setStatus(novoStatus);
-            subtarefa = subtarefaRepository.save(subtarefa);
+
+        } else {
+            subtarefa.setDataConclusao(null);
         }
+
+        subtarefa.setStatus(novoStatus);
+        subtarefa = subtarefaRepository.save(subtarefa);
 
         return mapToResponseDTO(subtarefa);
     }

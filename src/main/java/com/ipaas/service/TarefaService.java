@@ -80,9 +80,13 @@ public class TarefaService {
                 throw new BusinessRuleException("Não é possível concluir a tarefa pois existem subtarefas não concluídas.");
             }
             tarefa.setDataConclusao(LocalDateTime.now());
-            tarefa.setStatus(novoStatus);
-            tarefa = tarefaRepository.saveAndFlush(tarefa);
+
+        } else {
+            tarefa.setDataConclusao(null);
         }
+
+        tarefa.setStatus(novoStatus);
+        tarefa = tarefaRepository.save(tarefa);
 
         return mapToResponseDTO(tarefa);
     }
