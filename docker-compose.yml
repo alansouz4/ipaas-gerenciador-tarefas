@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  database:
+    image: postgres:15-alpine
+    container_name: ipaas-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: tarefasdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build: .
+    container_name: ipaas-api
+    restart: on-failure
+    ports:
+      - "8081:8081"
+    environment:
+      - DB_URL=jdbc:postgresql://database:5432/tarefasdb
+      - DB_USERNAME=root
+      - DB_PASSWORD=password
+      - DB_DRIVER=org.postgresql.Driver
+      - DB_PLATFORM=org.hibernate.dialect.PostgreSQLDialect
+      - SPRING_PROFILES_ACTIVE=prod
+    depends_on:
+      - database
+
+volumes:
+  postgres_data:
